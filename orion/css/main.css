@@ -737,7 +737,7 @@ a {
 }
 .global-map-bg {
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     top: -95px;
     left: -701px;
     display: block;
@@ -749,6 +749,7 @@ a {
 }
 .global-copy {
     position: absolute;
+    z-index: 1;
     top: 551px;
     left: 0;
     width: 100%;
@@ -770,6 +771,7 @@ a {
 }
 .global-rings {
     position: absolute;
+    z-index: 1;
     top: 166px;
     left: 37px;
     width: 1100px;
@@ -789,6 +791,7 @@ a {
 .global-ring--core { left: 478px; top: 478px; width: 144px; height: 144px; }
 .global-locations {
     position: absolute;
+    z-index: 2;
     inset: 0;
     pointer-events: none;
 }
