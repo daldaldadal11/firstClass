@@ -721,3 +721,142 @@ a {
     .company-intro-caption { margin-bottom: 24px; font-size: 18px; }
     .company-intro-background { height: 250dvh; }
 }
+
+
+/* Global expansion section — aligned to Figma node 71:311.
+   Kept isolated so the hero, ethics, newsroom, investment and footer remain unchanged. */
+.global-sec {
+    position: relative;
+    width: 100%;
+    height: 1718px;
+    min-height: 1718px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 30px 30px 0 0;
+    background: #fff;
+}
+.global-map-bg {
+    position: absolute;
+    z-index: -1;
+    top: -95px;
+    left: -701px;
+    display: block;
+    width: 3411px;
+    height: 1813px;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+}
+.global-copy {
+    position: absolute;
+    top: 551px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #111;
+    font-weight: 700;
+}
+.global-copy p {
+    margin: 0;
+    font-size: 50px;
+    line-height: 1.35;
+    letter-spacing: -1.2px;
+}
+.global-copy h2 {
+    margin: 26px 0 0;
+    font-size: 50px;
+    line-height: 1.35;
+    letter-spacing: -1.2px;
+}
+.global-rings {
+    position: absolute;
+    top: 166px;
+    left: 37px;
+    width: 1100px;
+    height: 1100px;
+    pointer-events: none;
+}
+.global-ring {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+.global-ring--outer { inset: 0; }
+.global-ring--middle { left: 183px; top: 183px; width: 734px; height: 734px; }
+.global-ring--inner { left: 346px; top: 346px; width: 408px; height: 408px; }
+.global-ring--core { left: 478px; top: 478px; width: 144px; height: 144px; }
+.global-locations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.global-country {
+    position: absolute;
+    color: #111;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+}
+.global-country--vietnam { left: 367px; top: 900px; }
+.global-country--china { left: 367px; top: 719px; }
+.global-country--korea { left: 523px; top: 708px; }
+.global-country--india { left: 110px; top: 644px; }
+.global-country--russia { left: 529px; top: 449px; }
+.global-dot {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 50%;
+    background: rgba(255,255,255,.28);
+    box-sizing: border-box;
+}
+.global-dot::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: 7px;
+    top: 7px;
+    border-radius: 50%;
+    background: #fff;
+}
+.global-dot--korea { left: 574px; top: 703px; }
+.global-dot--china { left: 395px; top: 714px; }
+.global-dot--vietnam { left: 407px; top: 895px; }
+.global-dot--india { left: 139px; top: 639px; }
+.global-dot--russia { left: 569px; top: 444px; }
+
+@media (max-width: 768px) {
+    .global-sec {
+        height: min(1718px, 125vw);
+        min-height: 900px;
+        border-radius: 20px 20px 0 0;
+    }
+    .global-map-bg {
+        top: -2%;
+        left: -100%;
+        width: 200%;
+        height: 106%;
+    }
+    .global-copy {
+        top: 37%;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+    .global-copy p,
+    .global-copy h2 {
+        font-size: clamp(22px, 5vw, 36px);
+        letter-spacing: -.5px;
+    }
+    .global-rings {
+        top: 5%;
+        left: -12%;
+        transform: scale(.62);
+        transform-origin: top left;
+    }
+    .global-country,
+    .global-dot { transform: scale(.8); transform-origin: top left; }
+}
