@@ -1012,9 +1012,12 @@ a {
 
 
 
-/* Company intro: match the visible quote and building placement in Figma. */
+/* Company intro: show the headline and the building/quote as two separate scroll panels. */
 .company-intro {
-    height: min(250dvh, 2389px) !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
     overflow: hidden !important;
 }
 .company-intro-background {
@@ -1022,16 +1025,19 @@ a {
     background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
 }
 .company-intro-panel {
-    height: 100% !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
 }
-.company-intro-panel--first,
-.company-intro-panel--second {
-    transform: none !important;
-}
+.company-intro-panel--first { z-index: 1 !important; transform: translateY(0) !important; }
+.company-intro-panel--second { z-index: 2 !important; transform: translateY(100%) !important; }
 .company-intro-copy {
-    top: 387px !important;
-    transform: none !important;
-    line-height: 1.73 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    padding: 0 24px !important;
+    line-height: 1.55 !important;
 }
 .company-intro-visual {
     position: absolute !important;
@@ -1040,9 +1046,11 @@ a {
     width: min(1325px, calc(100% - 48px)) !important;
     margin: 0 !important;
     transform: translateX(-50%) !important;
+    text-align: center !important;
 }
 .company-intro-caption {
     margin: 0 0 49px !important;
+    font-size: clamp(20px, 2.08vw, 40px) !important;
     line-height: 1.5 !important;
 }
 .company-intro-visual img {
@@ -1052,16 +1060,13 @@ a {
     object-fit: contain !important;
 }
 @media (max-width: 768px) {
-    .company-intro {
-        height: min(250dvh, 2389px) !important;
-    }
     .company-intro-copy {
-        top: 16.2% !important;
+        top: 50% !important;
         padding: 0 16px !important;
         font-size: 24px !important;
     }
     .company-intro-visual {
-        top: 130px !important;
+        top: 12vh !important;
         width: calc(100% - 32px) !important;
     }
     .company-intro-caption {
