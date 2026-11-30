@@ -1078,3 +1078,21 @@ a {
         aspect-ratio: 1325 / 702;
     }
 }
+
+
+/* Keep the two company-intro panels above the following white global section. */
+.hero-intro-stage {
+    position: relative !important;
+    z-index: 5 !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage .hero-sec {
+    z-index: 0 !important;
+}
+.hero-intro-stage .company-intro {
+    z-index: 2 !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 0 !important;
+}
