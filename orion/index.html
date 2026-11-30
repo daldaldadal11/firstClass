@@ -1429,31 +1429,7 @@
                 nextEl: '.visual-next',
                 prevEl: '.visual-prev',
             },
-        });// Pin the hero and slide the blue company-intro section upward over it.
-        if (window.gsap && window.ScrollTrigger) {
-            gsap.registerPlugin(ScrollTrigger);
-            const stage = document.querySelector('.hero-intro-stage');
-            const company = stage && stage.querySelector('.company-intro');
-
-            if (stage && company) {
-                gsap.set(company, { '--intro-progress': 0 });
-                gsap.to(company, {
-                    '--intro-progress': 1,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: stage,
-                        start: 'top top',
-                        end: () => '+=' + company.offsetHeight,
-                        scrub: 1,
-                        pin: stage,
-                        pinSpacing: true,
-                        anticipatePin: 1,
-                        invalidateOnRefresh: true
-                    }
-                });
-                window.addEventListener('resize', () => ScrollTrigger.refresh());
-            }
-        }
-    </script>
+        });// Blue company section follows the sticky hero in normal document flow.
+            </script>
 </body>
 </html>
