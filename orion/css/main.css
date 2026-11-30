@@ -1215,3 +1215,59 @@ a {
         object-fit: contain !important;
     }
 }
+
+
+/* Scroll reveal: the company intro rises over the stationary hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: flow-root !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    z-index: 0 !important;
+}
+.hero-intro-stage .hero-sec .swiper {
+    height: 100dvh !important;
+}
+.hero-intro-stage .company-intro {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 2 !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 1 !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage .hero-sec {
+        height: 100dvh !important;
+    }
+    .hero-intro-stage .hero-sec .swiper {
+        height: 100dvh !important;
+    }
+    .hero-intro-stage .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
