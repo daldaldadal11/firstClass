@@ -870,7 +870,7 @@ a {
     border-radius: 30px 30px 0 0;
 }
 .company-intro-background {
-    background: url("../img/bgcom.png") top center / 100% 100% no-repeat !important;
+    background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
 }
 .company-intro-copy {
     top: 18.8% !important;
@@ -887,9 +887,10 @@ a {
     margin-bottom: 35px !important;
 }
 .company-intro-visual img {
+    display: block !important;
     width: 100% !important;
-    height: auto !important;
-    object-fit: contain !important;
+    height: 702px !important;
+    object-fit: cover !important;
 }
 
 .global-sec {
