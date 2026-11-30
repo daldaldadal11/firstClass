@@ -1010,3 +1010,66 @@ a {
     }
 }
 
+
+
+/* Company intro: full-height Figma blue section with the building image visible. */
+.company-intro {
+    height: min(250dvh, 2389px) !important;
+    overflow: hidden !important;
+}
+.company-intro-background {
+    height: 100% !important;
+    background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
+}
+.company-intro-panel {
+    height: 100% !important;
+}
+.company-intro-panel--first,
+.company-intro-panel--second {
+    transform: none !important;
+}
+.company-intro-copy {
+    top: 387px !important;
+    transform: none !important;
+    line-height: 1.73 !important;
+}
+.company-intro-visual {
+    position: absolute !important;
+    top: 1439px !important;
+    left: 50% !important;
+    width: min(1325px, calc(100% - 48px)) !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+}
+.company-intro-caption {
+    margin: 0 0 49px !important;
+    line-height: 1.5 !important;
+}
+.company-intro-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 702px !important;
+    object-fit: cover !important;
+}
+@media (max-width: 768px) {
+    .company-intro {
+        height: min(250dvh, 2389px) !important;
+    }
+    .company-intro-copy {
+        top: 16.2% !important;
+        padding: 0 16px !important;
+        font-size: 24px !important;
+    }
+    .company-intro-visual {
+        top: 60.2% !important;
+        width: calc(100% - 32px) !important;
+    }
+    .company-intro-caption {
+        margin-bottom: 24px !important;
+        font-size: 18px !important;
+    }
+    .company-intro-visual img {
+        height: auto !important;
+        aspect-ratio: 1325 / 702;
+    }
+}
