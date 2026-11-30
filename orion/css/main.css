@@ -1360,3 +1360,27 @@ a {
         translate: 0 calc((1 - var(--intro-progress)) * 100dvh) !important;
     }
 }
+
+
+/* Keep the global section as a stable, opaque next section after the full
+   blue company-intro panel. Prevent the page background from flashing through. */
+.hero-intro-stage {
+    position: relative !important;
+    margin-bottom: 0 !important;
+}
+.hero-intro-stage > .company-intro {
+    backface-visibility: hidden;
+}
+.global-sec {
+    display: block !important;
+    position: relative !important;
+    z-index: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #fff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    isolation: isolate !important;
+}
