@@ -1347,3 +1347,16 @@ a {
         transform: translateY(100vh);
     }
 }
+
+
+/* Initial state: keep the blue company section completely below the hero.
+   ScrollTrigger animates --intro-progress from 0 to 1. */
+.hero-intro-stage > .company-intro {
+    --intro-progress: 0;
+    translate: 0 calc((1 - var(--intro-progress)) * 100vh) !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage > .company-intro {
+        translate: 0 calc((1 - var(--intro-progress)) * 100dvh) !important;
+    }
+}
