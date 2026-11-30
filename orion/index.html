@@ -1429,8 +1429,31 @@
                 nextEl: '.visual-next',
                 prevEl: '.visual-prev',
             },
-        });// Company intro is a normal-flow section after the hero.
-        // Both copy lines and the building image are visible in the same blue section.
-        </script>
+        });// Pin the hero and slide the blue company-intro section upward over it.
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            const stage = document.querySelector('.hero-intro-stage');
+            const company = stage && stage.querySelector('.company-intro');
+
+            if (stage && company) {
+                gsap.set(company, { y: window.innerHeight });
+                gsap.to(company, {
+                    y: 0,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: stage,
+                        start: 'top top',
+                        end: () => '+=' + company.offsetHeight,
+                        scrub: 1,
+                        pin: stage,
+                        pinSpacing: true,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true
+                    }
+                });
+                window.addEventListener('resize', () => ScrollTrigger.refresh());
+            }
+        }
+    </script>
 </body>
 </html>
