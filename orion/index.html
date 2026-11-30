@@ -1436,9 +1436,9 @@
             const company = stage && stage.querySelector('.company-intro');
 
             if (stage && company) {
-                gsap.set(company, { y: window.innerHeight });
+                gsap.set(company, { '--intro-progress': 0 });
                 gsap.to(company, {
-                    y: 0,
+                    '--intro-progress': 1,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: stage,
