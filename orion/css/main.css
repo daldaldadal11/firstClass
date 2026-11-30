@@ -1096,3 +1096,122 @@ a {
     position: relative !important;
     z-index: 0 !important;
 }
+
+
+/* Match Figma node 46:203: one complete blue company-intro section,
+   followed in normal document flow by the white global section. */
+.hero-intro-stage {
+    height: auto !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 958px !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec .swiper {
+    height: 100% !important;
+}
+.company-intro {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    overflow: hidden !important;
+    z-index: auto !important;
+    border-radius: 30px 30px 0 0 !important;
+    background: linear-gradient(to bottom, rgba(60,119,208,.3) 0%, #74bcfa 100%) !important;
+    transform: none !important;
+    will-change: auto !important;
+}
+.company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(to bottom, rgba(60,119,208,.3) 0%, #74bcfa 100%) !important;
+    transform: none !important;
+}
+.company-intro-panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+.company-intro-panel--first { z-index: 1 !important; }
+.company-intro-panel--second { z-index: 2 !important; }
+.company-intro-copy {
+    position: absolute !important;
+    top: 387px !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 0 24px !important;
+    transform: none !important;
+    text-align: center !important;
+    font-size: 70px !important;
+    line-height: 1.73 !important;
+    letter-spacing: 0 !important;
+    font-weight: 700 !important;
+}
+.company-intro-copy p { margin: 0 !important; }
+.company-intro-visual {
+    position: absolute !important;
+    top: 1439px !important;
+    left: 50% !important;
+    width: 1325px !important;
+    max-width: calc(100% - 48px) !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+}
+.company-intro-caption {
+    margin: 0 0 49px !important;
+    font-size: 40px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+.company-intro-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 702px !important;
+    object-fit: cover !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: auto !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage .hero-sec { height: 100dvh !important; }
+    .company-intro {
+        height: auto !important;
+        min-height: 1500px !important;
+        padding-bottom: 48px !important;
+    }
+    .company-intro-copy {
+        top: 18% !important;
+        font-size: clamp(28px, 7vw, 42px) !important;
+        line-height: 1.55 !important;
+    }
+    .company-intro-visual {
+        top: 60% !important;
+        width: calc(100% - 32px) !important;
+    }
+    .company-intro-caption {
+        white-space: normal !important;
+        font-size: clamp(18px, 4.5vw, 24px) !important;
+        margin-bottom: 24px !important;
+    }
+    .company-intro-visual img {
+        height: auto !important;
+        aspect-ratio: 1325 / 702;
+        object-fit: contain !important;
+    }
+}
