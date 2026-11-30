@@ -1295,3 +1295,55 @@ a {
     position: relative !important;
     z-index: 3 !important;
 }
+
+
+/* GSAP overlay transition: blue company intro rises from below and covers hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage > .company-intro {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    transform: translateY(100vh);
+    will-change: transform;
+}
+.hero-intro-stage .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 0 !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage,
+    .hero-intro-stage > .hero-sec {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+        transform: translateY(100vh);
+    }
+}
