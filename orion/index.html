@@ -1429,37 +1429,34 @@
                 nextEl: '.visual-next',
                 prevEl: '.visual-prev',
             },
-        });// Scroll-driven cover transition: the intro rises over the hero.
+        });// Scroll-driven cover transition: reveal the full blue company-intro section.
         gsap.registerPlugin(ScrollTrigger);
         const heroIntroStage = document.querySelector('.hero-intro-stage');
         const companyIntro = document.querySelector('.company-intro');
-        const introBackground = document.querySelector('.company-intro-background');
-        const introFirstPanel = document.querySelector('.company-intro-panel--first');
-        const introSecondPanel = document.querySelector('.company-intro-panel--second');
 
-        if (heroIntroStage && companyIntro && introBackground && introFirstPanel && introSecondPanel) {
-            gsap.set(companyIntro, { yPercent: 100 });
-            gsap.set(introSecondPanel, { yPercent: 100 });
+        if (heroIntroStage && companyIntro) {
+            // The intro begins just below the viewport, then rises over the hero.
+            gsap.set(companyIntro, { y: window.innerHeight });
 
             const introTimeline = gsap.timeline({
                 scrollTrigger: {
                     trigger: heroIntroStage,
                     start: 'top top',
-                    end: '+=235%',
+                    // Reserve the full blue-section height in document flow so
+                    // every section below it starts after the building image.
+                    end: () => '+=' + companyIntro.offsetHeight,
                     scrub: 1,
                     pin: true,
                     pinSpacing: true,
-                    anticipatePin: 1
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true
                 }
             });
 
             introTimeline
-                .to(companyIntro, { yPercent: 0, duration: 0.4, ease: 'none' })
-                .to({}, { duration: 0.6 })
-                .to(introFirstPanel, { yPercent: -100, duration: 0.4, ease: 'none' })
-                .to(introSecondPanel, { yPercent: 0, duration: 0.4, ease: 'none' }, '<')
-                .to(introBackground, { yPercent: -48, duration: 0.4, ease: 'none' }, '<')
-                .to({}, { duration: 0.55 });
+                .to(companyIntro, { y: 0, duration: 0.4, ease: 'none' })
+                .to({}, { duration: 0.6 });
+        }
         }
     </script>
 </body>
