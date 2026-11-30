@@ -1012,7 +1012,7 @@ a {
 
 
 
-/* Company intro: full-height Figma blue section with the building image visible. */
+/* Company intro: match the visible quote and building placement in Figma. */
 .company-intro {
     height: min(250dvh, 2389px) !important;
     overflow: hidden !important;
@@ -1035,7 +1035,7 @@ a {
 }
 .company-intro-visual {
     position: absolute !important;
-    top: 1439px !important;
+    top: 130px !important;
     left: 50% !important;
     width: min(1325px, calc(100% - 48px)) !important;
     margin: 0 !important;
@@ -1049,7 +1049,7 @@ a {
     display: block !important;
     width: 100% !important;
     height: 702px !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
 }
 @media (max-width: 768px) {
     .company-intro {
@@ -1061,7 +1061,7 @@ a {
         font-size: 24px !important;
     }
     .company-intro-visual {
-        top: 60.2% !important;
+        top: 130px !important;
         width: calc(100% - 32px) !important;
     }
     .company-intro-caption {
