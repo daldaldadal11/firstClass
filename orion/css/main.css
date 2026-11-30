@@ -863,3 +863,149 @@ a {
     .global-country,
     .global-dot { transform: scale(.8); transform-origin: top left; }
 }
+
+/* Figma alignment: company introduction (blue) and global expansion (white).
+   These overrides are scoped to the two requested sections only. */
+.company-intro {
+    border-radius: 30px 30px 0 0;
+}
+.company-intro-background {
+    background: linear-gradient(180deg, rgba(60, 119, 208, .3) 0%, #74bcfa 100%) !important;
+}
+.company-intro-copy {
+    top: 18.8% !important;
+    font-size: clamp(34px, 3.65vw, 70px) !important;
+    line-height: 1.73 !important;
+    letter-spacing: 0 !important;
+}
+.company-intro-visual {
+    width: min(1325px, calc(100% - 48px)) !important;
+}
+.company-intro-caption {
+    font-size: clamp(20px, 2.08vw, 40px) !important;
+    line-height: 1.5 !important;
+    margin-bottom: 35px !important;
+}
+.company-intro-visual img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+.global-sec {
+    height: 1718px !important;
+    min-height: 1718px !important;
+    border-radius: 30px 30px 0 0 !important;
+}
+.global-map-bg {
+    top: -95px !important;
+    left: -701px !important;
+    width: 3411px !important;
+    height: 1813px !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+.global-rings {
+    top: 166px !important;
+    left: 37px !important;
+    width: 1100px !important;
+    height: 1100px !important;
+    transform: none !important;
+}
+.global-ring {
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    border-color: rgba(255,255,255,.72) !important;
+}
+.global-ring--outer { inset: 0 !important; width: auto !important; height: auto !important; }
+.global-ring--middle { left: 183px !important; top: 183px !important; width: 734px !important; height: 734px !important; }
+.global-ring--inner { left: 346px !important; top: 346px !important; width: 408px !important; height: 408px !important; }
+.global-ring--core { left: 478px !important; top: 478px !important; width: 144px !important; height: 144px !important; }
+.global-copy {
+    top: 551px !important;
+    left: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+.global-copy p,
+.global-copy h2 {
+    font-size: 50px !important;
+    line-height: 1.35 !important;
+    letter-spacing: -1.2px !important;
+}
+.global-copy h2 { margin-top: 26px !important; }
+.global-dot {
+    width: 25px !important;
+    height: 25px !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    background: rgba(255,255,255,.28) !important;
+    box-shadow: none !important;
+}
+.global-dot::after {
+    width: 9px !important;
+    height: 9px !important;
+    left: 7px !important;
+    top: 7px !important;
+    background: #fff !important;
+}
+.global-dot--korea { left: 574px !important; top: 703px !important; }
+.global-dot--china { left: 395px !important; top: 714px !important; }
+.global-dot--vietnam { left: 407px !important; top: 895px !important; }
+.global-dot--india { left: 139px !important; top: 639px !important; }
+.global-dot--russia { left: 569px !important; top: 444px !important; }
+.global-country {
+    color: #111 !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+}
+.global-country--vietnam { left: 367px !important; top: 900px !important; }
+.global-country--china { left: 367px !important; top: 719px !important; }
+.global-country--korea { left: 523px !important; top: 708px !important; }
+.global-country--india { left: 110px !important; top: 644px !important; }
+.global-country--russia { left: 529px !important; top: 449px !important; }
+
+@media (max-width: 768px) {
+    .company-intro-copy {
+        top: 22% !important;
+        font-size: 24px !important;
+        line-height: 1.55 !important;
+    }
+    .company-intro-visual {
+        width: calc(100% - 32px) !important;
+        margin-top: 12vh !important;
+    }
+    .company-intro-caption {
+        margin-bottom: 24px !important;
+        font-size: 18px !important;
+    }
+    .global-sec {
+        height: 125vw !important;
+        min-height: 900px !important;
+    }
+    .global-map-bg {
+        top: -2% !important;
+        left: -100% !important;
+        width: 200% !important;
+        height: 106% !important;
+    }
+    .global-copy {
+        top: 37% !important;
+        left: 0 !important;
+        width: 100% !important;
+        padding: 0 20px !important;
+    }
+    .global-copy p,
+    .global-copy h2 {
+        font-size: clamp(22px, 5vw, 36px) !important;
+        letter-spacing: -.5px !important;
+    }
+    .global-rings {
+        top: 5% !important;
+        left: -12% !important;
+        transform: scale(.62) !important;
+        transform-origin: top left !important;
+    }
+}
+
