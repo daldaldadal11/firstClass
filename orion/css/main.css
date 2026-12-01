@@ -1601,7 +1601,7 @@ a {
     width: 900px !important;
     height: 900px !important;
     border-width: 1.5px !important;
-    border-color: rgba(230, 0, 32, .62) !important;
+    border-color: rgba(230, 0, 32, .85) !important;
     animation: koreaMapRippleEven 3.3s linear infinite !important;
 }
 .global-sec .global-dot--korea .global-ripple--two {
