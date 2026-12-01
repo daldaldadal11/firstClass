@@ -1429,7 +1429,40 @@
                 nextEl: '.visual-next',
                 prevEl: '.visual-prev',
             },
-        });// Blue company section follows the sticky hero in normal document flow.
+        });
+
+        // Scroll-linked reveal: keep the hero fixed while the blue company section
+        // rises from below and covers it. The existing Swiper setup stays untouched.
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            const introStage = document.querySelector('.hero-intro-stage');
+            const heroSection = introStage && introStage.querySelector('.hero-sec');
+            const companySection = introStage && introStage.querySelector('.company-intro');
+
+            if (introStage && heroSection && companySection) {
+                const setRiseDistance = function () {
+                    companySection.style.setProperty('--company-rise', window.innerHeight + 'px');
+                };
+                setRiseDistance();
+
+                gsap.to(companySection, {
+                    '--company-rise': '0px',
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: companySection,
+                        start: 'top bottom',
+                        end: 'top top',
+                        scrub: 0.8,
+                        invalidateOnRefresh: true
+                    }
+                });
+
+                window.addEventListener('resize', function () {
+                    setRiseDistance();
+                    ScrollTrigger.refresh();
+                });
+            }
+        }
             </script>
 </body>
 </html>
