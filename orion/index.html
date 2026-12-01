@@ -1431,35 +1431,23 @@
             },
         });
 
-        // Scroll-linked reveal: keep the hero fixed while the blue company section
-        // rises from below and covers it. The existing Swiper setup stays untouched.
+        // Pin the hero for one viewport of scrolling. The following company
+        // section stays in normal document flow and naturally rises over the
+        // pinned hero; the existing Swiper behavior is not modified.
         if (window.gsap && window.ScrollTrigger) {
             gsap.registerPlugin(ScrollTrigger);
             const introStage = document.querySelector('.hero-intro-stage');
             const heroSection = introStage && introStage.querySelector('.hero-sec');
-            const companySection = introStage && introStage.querySelector('.company-intro');
 
-            if (introStage && heroSection && companySection) {
-                const setRiseDistance = function () {
-                    companySection.style.setProperty('--company-rise', '0px');
-                };
-                setRiseDistance();
-
-                gsap.to(companySection, {
-                    '--company-rise': function () { return (-window.innerHeight * 0.5) + 'px'; },
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: companySection,
-                        start: 'top bottom',
-                        end: 'top top',
-                        scrub: 0.8,
-                        invalidateOnRefresh: true
-                    }
-                });
-
-                window.addEventListener('resize', function () {
-                    setRiseDistance();
-                    ScrollTrigger.refresh();
+            if (introStage && heroSection) {
+                ScrollTrigger.create({
+                    trigger: heroSection,
+                    start: 'top top',
+                    end: '+=100%',
+                    pin: heroSection,
+                    pinSpacing: false,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true
                 });
             }
         }
