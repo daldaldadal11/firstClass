@@ -1431,26 +1431,8 @@
             },
         });
 
-        // Pin the hero for one viewport of scrolling. The following company
-        // section stays in normal document flow and naturally rises over the
-        // pinned hero; the existing Swiper behavior is not modified.
-        if (window.gsap && window.ScrollTrigger) {
-            gsap.registerPlugin(ScrollTrigger);
-            const introStage = document.querySelector('.hero-intro-stage');
-            const heroSection = introStage && introStage.querySelector('.hero-sec');
-
-            if (introStage && heroSection) {
-                ScrollTrigger.create({
-                    trigger: heroSection,
-                    start: 'top top',
-                    end: '+=100%',
-                    pin: heroSection,
-                    pinSpacing: false,
-                    anticipatePin: 1,
-                    invalidateOnRefresh: true
-                });
-            }
-        }
+        // The hero is pinned with CSS position: sticky. The company section
+        // remains in normal flow and scrolls upward over it.
             </script>
 </body>
 </html>
