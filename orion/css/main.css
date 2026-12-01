@@ -37,7 +37,7 @@
     z-index: 2 !important;
     overflow: hidden !important;
     transform: none !important;
-    translate: 0 var(--company-rise, 100vh) !important;
+    translate: 0 var(--company-rise, 0px) !important;
     will-change: translate;
     background-color: #74bcfa !important;
 }
@@ -69,6 +69,6 @@
     .hero-intro-stage > .company-intro {
         height: 1500px !important;
         min-height: 1500px !important;
-        translate: 0 var(--company-rise, 100dvh) !important;
+        translate: 0 var(--company-rise, 0px) !important;
     }
 }
