@@ -1642,3 +1642,44 @@ a {
     transform: none !important;
     translate: none !important;
 }
+
+
+/* Reliable scroll-driven cover: animate the blue section from below the hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    height: calc(100dvh + 2250px) !important;
+    min-height: calc(100dvh + 2250px) !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100dvh !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage > .company-intro {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 2250px !important;
+    min-height: 2250px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    transform: translate3d(0, var(--company-intro-y, 100dvh), 0) !important;
+    translate: none !important;
+    will-change: transform;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage {
+        height: calc(100dvh + 1500px) !important;
+        min-height: calc(100dvh + 1500px) !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
