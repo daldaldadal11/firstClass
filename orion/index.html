@@ -1441,12 +1441,12 @@
 
             if (introStage && heroSection && companySection) {
                 const setRiseDistance = function () {
-                    companySection.style.setProperty('--company-rise', window.innerHeight + 'px');
+                    companySection.style.setProperty('--company-rise', '0px');
                 };
                 setRiseDistance();
 
                 gsap.to(companySection, {
-                    '--company-rise': '0px',
+                    '--company-rise': function () { return (-window.innerHeight * 0.5) + 'px'; },
                     ease: 'none',
                     scrollTrigger: {
                         trigger: companySection,
