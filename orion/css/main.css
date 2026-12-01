@@ -1756,3 +1756,18 @@ a {
         min-height: 1500px !important;
     }
 }
+
+
+/* Global section rises from below and overlays the final viewport of
+   the blue company-intro section, matching the hero-to-company transition. */
+.global-sec {
+    position: relative !important;
+    z-index: 5 !important;
+    margin-top: -100vh !important;
+    background: #fff !important;
+}
+@media (max-width: 768px) {
+    .global-sec {
+        margin-top: -100dvh !important;
+    }
+}
