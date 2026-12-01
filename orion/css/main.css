@@ -1620,3 +1620,25 @@ a {
         transform: translate(-50%, -50%) scale(1);
     }
 }
+
+
+/* Make the blue company section itself sticky so it rises over the pinned hero. */
+.hero-intro-stage {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage > .company-intro {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+    translate: none !important;
+}
