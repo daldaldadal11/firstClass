@@ -1455,3 +1455,12 @@ a {
         min-height: 1500px !important;
     }
 }
+
+
+/* Remove the blank strip between the company building image and the white global-map section. */
+@media (min-width: 769px) {
+    .hero-intro-stage > .company-intro {
+        height: 2250px !important;
+        min-height: 2250px !important;
+    }
+}
