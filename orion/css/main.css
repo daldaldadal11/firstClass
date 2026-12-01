@@ -1,17 +1,1401 @@
-[object Object]
+:root {
+    /* Primitives */
+    --gray: #F5F5F5;
 
-/* Actual scroll transition: the hero stays pinned while the blue company panel
-   is translated upward by ScrollTrigger. Keep this block last to override the
-   older experimental layout rules above without changing the Swiper itself. */
+    /* Brand */
+    --orion: #E60020;
+    --mo: #97924E;
+    --deep: #B8001A;
+
+    /* Yellow */
+    --golden: #FFC928;
+
+    /* Neutral */
+    --white: #FFFFFF;
+    --soft-gray: #F7F7F7;
+    --charcoal: #222222;
+    --mid-gray: #666666;
+    --light-gray: #E5E5E5;
+
+    /* Semantic */
+    --r-gray: #EEEEEE;
+
+    /* Background */
+    --background-default: var(--white);
+    --background-subtle: var(--soft-gray);
+
+    /* Surface */
+    --surface-default: var(--white);
+    --surface-subtle: var(--soft-gray);
+
+    /* Text */
+    --text-primary: var(--charcoal);
+    --text-secondary: var(--mid-gray);
+    --text-inverse: var(--white);
+
+    /* Border */
+    --border-default: var(--white);
+
+    /* Action */
+    --action-primary: var(--white);
+    --action-primary-hover: var(--white);
+
+    /* Accent */
+    --accent-highlight: var(--golden);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--background-default);
+    font-family: "Pretendard Variable", sans-serif;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+.hero-sec .swiper-slide > img.mo {
+    display: none;
+}
+
+.hero-sec .swiper {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.hero-sec .swiper-slide {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.hero-sec .swiper-slide > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.slide-copy {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: min(1520px, calc(100% - 80px));
+    transform: translate(-50%, -44%);
+    color: var(--text-inverse);
+    font-size: 50px;
+    line-height: 69px;
+    font-weight: 700;
+    letter-spacing: -0.55px;
+    word-break: keep-all;
+    opacity: 0;
+    transition: opacity .65s ease, transform .75s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hero-sec .swiper-slide-active .slide-copy {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.slide-copy span {
+    display: block;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Brand colors for the hero slide copy. */
+.slide-copy .hero-color-orion {
+    color: var(--orion);
+    font-style: normal;
+}
+
+.slide-copy .hero-color-mo {
+    color: var(--mo);
+    font-style: normal;
+}
+
+.hero-sec .swiper-slide-active .slide-copy span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-sec .swiper-slide-active .slide-copy span:nth-child(2) {
+    transition-delay: .12s;
+}
+
+.hero-sec .swiper-slide-active .slide-copy span:nth-child(3) {
+    transition-delay: .24s;
+}
+
+.hero-copy {
+    position: absolute;
+    z-index: 3;
+    top: 368px;
+    left: max(48px, calc((100% - 1552px) / 2));
+    width: min(900px, calc(100% - 96px));
+    color: var(--text-inverse);
+}
+
+.hero-copy h1 {
+    margin: 0;
+    font-size: 50px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.55px;
+    word-break: keep-all;
+}
+
+.hero-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 179px;
+    height: 60px;
+    margin-top: 51px;
+    padding: 12px 25px;
+    border: 1px solid var(--border-default);
+    border-radius: 50px;
+    color: var(--text-inverse);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 600;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.hero-more img {
+    display: block;
+    width: 9.262px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
+.hero-more:hover {
+    color: var(--text-primary);
+    background: var(--action-primary-hover);
+}
+
+.hero-more:hover img {
+    filter: brightness(0);
+}
+
+.visual-controls {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 48px;
+    transform: translateX(-50%);
+    width: min(1720px, calc(100% - 80px));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    color: var(--text-inverse);
+}
+
+.visual-progress {
+    flex: 0 1 1520px;
+    width: min(1520px, calc(100% - 200px));
+    min-width: 0;
+}
+
+.visual-pagination.swiper-pagination {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 333px;
+    margin: 0 0 21px;
+}
+
+.visual-pagination .swiper-pagination-bullet {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    opacity: 1;
+    color: rgba(255, 255, 255, .7);
+    font: 500 18px/1 "Pretendard Variable", sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.visual-pagination .swiper-pagination-bullet:nth-child(4) {
+    margin-left: -47px !important; /* Market O Nature to Bio: 286px */
+}
+
+.visual-pagination .swiper-pagination-bullet-active {
+    color: var(--text-inverse);
+}
+
+.visual-scrollbar {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .35);
+}
+
+.visual-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 25%;
+    height: 100%;
+    background: var(--text-inverse);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: none;
+}
+
+.visual-progress-fill.is-shrinking {
+    transform-origin: right center;
+    animation: heroProgressShrink 1.2s cubic-bezier(.22, 1, .36, 1) forwards !important;
+}
+
+@keyframes heroProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes heroProgressShrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+.visual-arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.visual-arrows button {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color .2s ease, opacity .2s ease;
+}
+
+.visual-arrows button:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+.visual-arrows button img {
+    display: block;
+    width: 9.262px;
+    height: 15px;
+    object-fit: contain;
+}
+
+.visual-prev img {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 1024px) {
+    .hero-sec .swiper-slide > img.pc {
+        display: none;
+    }
+
+    .hero-sec .swiper-slide > img.mo {
+        display: block;
+    }
+
+    .hero-sec .swiper {
+        height: 96dvh;
+        min-height: 620px;
+    }
+
+    .slide-copy {
+        width: calc(100% - 80px);
+        font-size: clamp(30px, 4.5vw, 44px);
+    }
+
+    .hero-copy {
+        top: 34%;
+        left: 40px;
+        width: calc(100% - 80px);
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(30px, 4.5vw, 44px);
+        line-height: 1.12;
+    }
+
+    .hero-more {
+        width: 160px;
+        height: 52px;
+        margin-top: 34px;
+        padding: 10px 20px;
+        gap: 14px;
+        font-size: 17px;
+    }
+
+    .visual-controls {
+        bottom: 24px;
+        width: calc(100% - 48px);
+        gap: 24px;
+    }
+
+    .visual-progress {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    .visual-pagination.swiper-pagination {
+        gap: clamp(12px, 5vw, 64px);
+        margin-bottom: 14px;
+    }
+
+    .visual-pagination .swiper-pagination-bullet:nth-child(4) {
+        margin-left: 0 !important;
+    }
+
+    .visual-pagination .swiper-pagination-bullet {
+        font-size: 13px;
+    }
+
+    .visual-arrows {
+        gap: 8px;
+    }
+
+    .visual-arrows button {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-sec .swiper {
+        min-height: 560px;
+    }
+
+    .slide-copy {
+        width: calc(100% - 48px);
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 69px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-copy {
+        top: 32%;
+        left: 24px;
+        width: calc(100% - 48px);
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-more {
+        width: 145px;
+        height: 48px;
+        margin-top: 28px;
+        font-size: 15px;
+        gap: 12px;
+    }
+
+    .visual-controls {
+        align-items: flex-end;
+        flex-wrap: wrap;
+        bottom: 24px;
+        width: calc(100% - 40px);
+        gap: 16px;
+    }
+
+    .visual-progress {
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    .visual-arrows {
+        margin-left: auto;
+        order: 1;
+    }
+
+    .visual-pagination .swiper-pagination-bullet {
+        font-size: 12px;
+    }
+}
+
+/* Align the brand labels and progress line to the same starting point */
+.hero-sec .visual-progress {
+    width: min(1520px, 100%);
+    max-width: 1520px;
+    padding: 0;
+    margin: 0;
+}
+
+.hero-sec .visual-pagination.swiper-pagination {
+    left: 0;
+    width: 100%;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    transform: none;
+}
+
+.hero-sec .visual-pagination .swiper-pagination-bullet {
+    margin-left: 0 !important;
+    padding-left: 0;
+}
+
+/* Keep the Market O Nature to Bio label gap at 286px (333px gap minus 47px) */
+.hero-sec .visual-pagination .swiper-pagination-bullet:nth-child(4) {
+    margin-left: -47px !important;
+}
+
+.hero-sec .visual-scrollbar {
+    position: relative;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Site header */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    height: 80px;
+    background: transparent;
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1920px;
+    height: 80px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 302.5px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.header-logo img {
+    display: block;
+    width: 120px;
+    max-height: 48px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 99px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.header-nav a,
+.header-language {
+    color: var(--text-inverse);
+    transition: color .2s ease;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex: 0 0 auto;
+}
+
+.header-language {
+    font-size: 16px;
+}
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.header-menu img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: filter .2s ease;
+}
+
+/* Dr.You / Market O Nature slides use primary text and dark menu icon */
+.site-header.header-primary .header-nav a,
+.site-header.header-primary .header-language {
+    color: var(--text-primary);
+}
+
+.site-header.header-primary .header-menu img {
+    filter: none;
+}
+
+@media (max-width: 1600px) {
+    .header-inner {
+        justify-content: space-between;
+        gap: 24px;
+        padding: 0 40px;
+    }
+
+    .header-nav {
+        gap: clamp(24px, 4vw, 64px);
+    }
+
+    .header-tools {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .site-header,
+    .header-inner {
+        height: 72px;
+    }
+
+    .header-inner {
+        padding: 0 24px;
+    }
+
+    .header-logo img {
+        width: 104px;
+    }
+
+    .header-nav {
+        display: none;
+    }
+
+    .header-tools {
+        gap: 24px;
+    }
+}
+
+
+/* Pinned transition stage: the intro is animated over the stationary hero. */
+/* Pinned, two-stage company introduction above the hero. */
 .hero-intro-stage {
-    position: relative !important;
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: visible;
+    isolation: isolate;
+}
+.hero-intro-stage .hero-sec {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 0;
+}
+.hero-intro-stage .hero-sec .swiper { height: 100%; }
+.company-intro {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    z-index: 1;
+    color: #fff;
+    background: transparent;
+    will-change: transform;
+}
+.company-intro-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250dvh;
+    z-index: 0;
+    background: url("../img/bg2.png") top center / 100% 100% no-repeat;
+    will-change: transform;
+}
+.company-intro-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.company-intro-panel--first { z-index: 1; }
+.company-intro-panel--second { z-index: 2; transform: translateY(100%); }
+.company-intro-copy {
+    position: absolute;
+    top: 40.5%;
+    left: 0;
+    width: 100%;
+    padding: 0 24px;
+    transform: translateY(-50%);
+    text-align: center;
+    font-size: clamp(34px, 3.65vw, 70px);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: -.5px;
+    word-break: keep-all;
+}
+.company-intro-copy p { margin: 0; }
+.company-intro-visual {
+    position: relative;
+    width: min(1325px, calc(100% - 48px));
+    margin: 10.5vh auto 0;
+    text-align: center;
+}
+.company-intro-caption {
+    margin: 0 0 35px;
+    font-size: clamp(20px, 2.08vw, 40px);
+    line-height: 1.5;
+    font-weight: 600;
+    word-break: keep-all;
+}
+.company-intro-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transform: none;
+    opacity: 1;
+}
+@media (max-width: 768px) {
+    .company-intro-copy { font-size: 24px; }
+    .company-intro-visual { width: calc(100% - 32px); margin-top: 12vh; }
+    .company-intro-caption { margin-bottom: 24px; font-size: 18px; }
+    .company-intro-background { height: 250dvh; }
+}
+
+
+/* Global expansion section — aligned to Figma node 71:311.
+   Kept isolated so the hero, ethics, newsroom, investment and footer remain unchanged. */
+.global-sec {
+    position: relative;
+    width: 100%;
+    height: 1718px;
+    min-height: 1718px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 30px 30px 0 0;
+    background: #fff;
+}
+.global-map-bg {
+    position: absolute;
+    z-index: 0;
+    top: -95px;
+    left: -701px;
+    display: block;
+    width: 3411px;
+    height: 1813px;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+}
+.global-copy {
+    position: absolute;
+    z-index: 1;
+    top: 551px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #111;
+    font-weight: 700;
+}
+.global-copy p {
+    margin: 0;
+    font-size: 50px;
+    line-height: 1.35;
+    letter-spacing: -1.2px;
+}
+.global-copy h2 {
+    margin: 26px 0 0;
+    font-size: 50px;
+    line-height: 1.35;
+    letter-spacing: -1.2px;
+}
+.global-rings {
+    position: absolute;
+    z-index: 1;
+    top: 166px;
+    left: 37px;
+    width: 1100px;
+    height: 1100px;
+    pointer-events: none;
+}
+.global-ring {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+.global-ring--outer { inset: 0; }
+.global-ring--middle { left: 183px; top: 183px; width: 734px; height: 734px; }
+.global-ring--inner { left: 346px; top: 346px; width: 408px; height: 408px; }
+.global-ring--core { left: 478px; top: 478px; width: 144px; height: 144px; }
+.global-locations {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+}
+.global-country {
+    position: absolute;
+    color: #111;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+}
+.global-country--vietnam { left: 367px; top: 900px; }
+.global-country--china { left: 367px; top: 719px; }
+.global-country--korea { left: 523px; top: 708px; }
+.global-country--india { left: 110px; top: 644px; }
+.global-country--russia { left: 529px; top: 449px; }
+.global-dot {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 50%;
+    background: rgba(255,255,255,.28);
+    box-sizing: border-box;
+}
+.global-dot::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: 7px;
+    top: 7px;
+    border-radius: 50%;
+    background: #fff;
+}
+.global-dot--korea { left: 574px; top: 703px; }
+.global-dot--china { left: 395px; top: 714px; }
+.global-dot--vietnam { left: 407px; top: 895px; }
+.global-dot--india { left: 139px; top: 639px; }
+.global-dot--russia { left: 569px; top: 444px; }
+
+@media (max-width: 768px) {
+    .global-sec {
+        height: min(1718px, 125vw);
+        min-height: 900px;
+        border-radius: 20px 20px 0 0;
+    }
+    .global-map-bg {
+        top: -2%;
+        left: -100%;
+        width: 200%;
+        height: 106%;
+    }
+    .global-copy {
+        top: 37%;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+    .global-copy p,
+    .global-copy h2 {
+        font-size: clamp(22px, 5vw, 36px);
+        letter-spacing: -.5px;
+    }
+    .global-rings {
+        top: 5%;
+        left: -12%;
+        transform: scale(.62);
+        transform-origin: top left;
+    }
+    .global-country,
+    .global-dot { transform: scale(.8); transform-origin: top left; }
+}
+
+/* Figma alignment: company introduction (blue) and global expansion (white).
+   These overrides are scoped to the two requested sections only. */
+.company-intro {
+    border-radius: 30px 30px 0 0;
+}
+.company-intro-background {
+    background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
+}
+.company-intro-copy {
+    top: 18.8% !important;
+    font-size: clamp(34px, 3.65vw, 70px) !important;
+    line-height: 1.73 !important;
+    letter-spacing: 0 !important;
+}
+.company-intro-visual {
+    width: min(1325px, calc(100% - 48px)) !important;
+}
+.company-intro-caption {
+    font-size: clamp(20px, 2.08vw, 40px) !important;
+    line-height: 1.5 !important;
+    margin-bottom: 35px !important;
+}
+.company-intro-visual img {
     display: block !important;
     width: 100% !important;
+    height: 702px !important;
+    object-fit: cover !important;
+}
+
+.global-sec {
+    height: 1718px !important;
+    min-height: 1718px !important;
+    border-radius: 30px 30px 0 0 !important;
+}
+.global-map-bg {
+    top: -95px !important;
+    left: -701px !important;
+    width: 3411px !important;
+    height: 1813px !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+.global-rings {
+    top: 166px !important;
+    left: 37px !important;
+    width: 1100px !important;
+    height: 1100px !important;
+    transform: none !important;
+}
+.global-ring {
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    border-color: rgba(255,255,255,.72) !important;
+}
+.global-ring--outer { inset: 0 !important; width: auto !important; height: auto !important; }
+.global-ring--middle { left: 183px !important; top: 183px !important; width: 734px !important; height: 734px !important; }
+.global-ring--inner { left: 346px !important; top: 346px !important; width: 408px !important; height: 408px !important; }
+.global-ring--core { left: 478px !important; top: 478px !important; width: 144px !important; height: 144px !important; }
+.global-copy {
+    top: 551px !important;
+    left: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+.global-copy p,
+.global-copy h2 {
+    font-size: 50px !important;
+    line-height: 1.35 !important;
+    letter-spacing: -1.2px !important;
+}
+.global-copy h2 { margin-top: 26px !important; }
+.global-dot {
+    width: 25px !important;
+    height: 25px !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    background: rgba(255,255,255,.28) !important;
+    box-shadow: none !important;
+}
+.global-dot::after {
+    width: 9px !important;
+    height: 9px !important;
+    left: 7px !important;
+    top: 7px !important;
+    background: #fff !important;
+}
+.global-dot--korea { left: 574px !important; top: 703px !important; }
+.global-dot--china { left: 395px !important; top: 714px !important; }
+.global-dot--vietnam { left: 407px !important; top: 895px !important; }
+.global-dot--india { left: 139px !important; top: 639px !important; }
+.global-dot--russia { left: 569px !important; top: 444px !important; }
+.global-country {
+    color: #111 !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+}
+.global-country--vietnam { left: 367px !important; top: 900px !important; }
+.global-country--china { left: 367px !important; top: 719px !important; }
+.global-country--korea { left: 523px !important; top: 708px !important; }
+.global-country--india { left: 110px !important; top: 644px !important; }
+.global-country--russia { left: 529px !important; top: 449px !important; }
+
+@media (max-width: 768px) {
+    .company-intro-copy {
+        top: 22% !important;
+        font-size: 24px !important;
+        line-height: 1.55 !important;
+    }
+    .company-intro-visual {
+        width: calc(100% - 32px) !important;
+        margin-top: 12vh !important;
+    }
+    .company-intro-caption {
+        margin-bottom: 24px !important;
+        font-size: 18px !important;
+    }
+    .global-sec {
+        height: 125vw !important;
+        min-height: 900px !important;
+    }
+    .global-map-bg {
+        top: -2% !important;
+        left: -100% !important;
+        width: 200% !important;
+        height: 106% !important;
+    }
+    .global-copy {
+        top: 37% !important;
+        left: 0 !important;
+        width: 100% !important;
+        padding: 0 20px !important;
+    }
+    .global-copy p,
+    .global-copy h2 {
+        font-size: clamp(22px, 5vw, 36px) !important;
+        letter-spacing: -.5px !important;
+    }
+    .global-rings {
+        top: 5% !important;
+        left: -12% !important;
+        transform: scale(.62) !important;
+        transform-origin: top left !important;
+    }
+}
+
+
+
+/* Company intro: show the headline and the building/quote as two separate scroll panels. */
+.company-intro {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+}
+.company-intro-background {
+    height: 100% !important;
+    background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
+}
+.company-intro-panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+}
+.company-intro-panel--first { z-index: 1 !important; transform: translateY(0) !important; }
+.company-intro-panel--second { z-index: 2 !important; transform: translateY(100%) !important; }
+.company-intro-copy {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    padding: 0 24px !important;
+    line-height: 1.55 !important;
+}
+.company-intro-visual {
+    position: absolute !important;
+    top: 130px !important;
+    left: 50% !important;
+    width: min(1325px, calc(100% - 48px)) !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+}
+.company-intro-caption {
+    margin: 0 0 49px !important;
+    font-size: clamp(20px, 2.08vw, 40px) !important;
+    line-height: 1.5 !important;
+}
+.company-intro-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 702px !important;
+    object-fit: contain !important;
+}
+@media (max-width: 768px) {
+    .company-intro-copy {
+        top: 50% !important;
+        padding: 0 16px !important;
+        font-size: 24px !important;
+    }
+    .company-intro-visual {
+        top: 12vh !important;
+        width: calc(100% - 32px) !important;
+    }
+    .company-intro-caption {
+        margin-bottom: 24px !important;
+        font-size: 18px !important;
+    }
+    .company-intro-visual img {
+        height: auto !important;
+        aspect-ratio: 1325 / 702;
+    }
+}
+
+
+/* Keep the two company-intro panels above the following white global section. */
+.hero-intro-stage {
+    position: relative !important;
+    z-index: 5 !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage .hero-sec {
+    z-index: 0 !important;
+}
+.hero-intro-stage .company-intro {
+    z-index: 2 !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 0 !important;
+}
+
+
+/* Match Figma node 46:203: one complete blue company-intro section,
+   followed in normal document flow by the white global section. */
+.hero-intro-stage {
+    height: auto !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 958px !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec .swiper {
+    height: 100% !important;
+}
+.company-intro {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    overflow: hidden !important;
+    z-index: auto !important;
+    border-radius: 30px 30px 0 0 !important;
+    background: linear-gradient(to bottom, rgba(60,119,208,.3) 0%, #74bcfa 100%) !important;
+    transform: none !important;
+    will-change: auto !important;
+}
+.company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: url("../img/bgcom2.png") top center / 100% 100% no-repeat !important;
+    transform: none !important;
+}
+.company-intro-panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+.company-intro-panel--first { z-index: 1 !important; }
+.company-intro-panel--second { z-index: 2 !important; }
+.company-intro-copy {
+    position: absolute !important;
+    top: 387px !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 0 24px !important;
+    transform: none !important;
+    text-align: center !important;
+    font-size: 70px !important;
+    line-height: 1.73 !important;
+    letter-spacing: 0 !important;
+    font-weight: 700 !important;
+}
+.company-intro-copy p { margin: 0 !important; }
+.company-intro-visual {
+    position: absolute !important;
+    top: 1439px !important;
+    left: 50% !important;
+    width: 1325px !important;
+    max-width: calc(100% - 48px) !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+}
+.company-intro-caption {
+    margin: 0 0 49px !important;
+    font-size: 40px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+.company-intro-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 702px !important;
+    object-fit: cover !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: auto !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage .hero-sec { height: 100dvh !important; }
+    .company-intro {
+        height: auto !important;
+        min-height: 1500px !important;
+        padding-bottom: 48px !important;
+    }
+    .company-intro-copy {
+        top: 18% !important;
+        font-size: clamp(28px, 7vw, 42px) !important;
+        line-height: 1.55 !important;
+    }
+    .company-intro-visual {
+        top: 60% !important;
+        width: calc(100% - 32px) !important;
+    }
+    .company-intro-caption {
+        white-space: normal !important;
+        font-size: clamp(18px, 4.5vw, 24px) !important;
+        margin-bottom: 24px !important;
+    }
+    .company-intro-visual img {
+        height: auto !important;
+        aspect-ratio: 1325 / 702;
+        object-fit: contain !important;
+    }
+}
+
+
+/* Scroll reveal: the company intro rises over the stationary hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: flow-root !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
     isolation: auto !important;
+    z-index: auto !important;
+}
+.hero-intro-stage .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    z-index: 0 !important;
+}
+.hero-intro-stage .hero-sec .swiper {
+    height: 100dvh !important;
+}
+.hero-intro-stage .company-intro {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    margin: 0 !important;
     transform: none !important;
+    z-index: 2 !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 1 !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage .hero-sec {
+        height: 100dvh !important;
+    }
+    .hero-intro-stage .hero-sec .swiper {
+        height: 100dvh !important;
+    }
+    .hero-intro-stage .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
+
+
+/* Sticky stack: the company section scrolls up over the pinned hero. */
+.hero-intro-stage {
+    position: relative !important;
+    overflow: visible !important;
+    display: flow-root !important;
+}
+.hero-intro-stage .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage .company-intro {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+
+/* GSAP overlay transition: blue company intro rises from below and covers hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage > .company-intro {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    transform: translateY(100vh);
+    will-change: transform;
+}
+.hero-intro-stage .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 0 !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage,
+    .hero-intro-stage > .hero-sec {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+        transform: translateY(100vh);
+    }
+}
+
+
+/* Initial state: keep the blue company section completely below the hero.
+   ScrollTrigger animates --intro-progress from 0 to 1. */
+.hero-intro-stage > .company-intro {
+    --intro-progress: 0;
+    translate: 0 calc((1 - var(--intro-progress)) * 100vh) !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage > .company-intro {
+        translate: 0 calc((1 - var(--intro-progress)) * 100dvh) !important;
+    }
+}
+
+
+/* Keep the global section as a stable, opaque next section after the full
+   blue company-intro panel. Prevent the page background from flashing through. */
+.hero-intro-stage {
+    position: relative !important;
+    margin-bottom: 0 !important;
+}
+.hero-intro-stage > .company-intro {
+    backface-visibility: hidden;
+}
+.global-sec {
+    display: block !important;
+    position: relative !important;
+    z-index: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #fff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    isolation: isolate !important;
+}
+
+
+/* Final layout: a single flowing blue company section follows the sticky hero.
+   Natural page scrolling carries it over the hero once, then reveals global. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    z-index: auto !important;
 }
 .hero-intro-stage > .hero-sec {
     position: sticky !important;
@@ -21,7 +1405,87 @@
     height: 100dvh !important;
     min-height: 100dvh !important;
     margin: 0 !important;
+    z-index: 0 !important;
+}
+.hero-intro-stage > .hero-sec .swiper {
+    height: 100dvh !important;
+}
+.hero-intro-stage > .company-intro {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 2389px !important;
+    min-height: 2389px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    translate: none !important;
+    will-change: auto !important;
+}
+.hero-intro-stage > .company-intro .company-intro-panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+.hero-intro-stage > .company-intro .company-intro-panel--first,
+.hero-intro-stage > .company-intro .company-intro-panel--second {
+    z-index: auto !important;
+    transform: none !important;
+}
+.global-sec {
+    position: relative !important;
+    display: block !important;
     z-index: 1 !important;
+    margin: 0 !important;
+    background: #fff !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage > .hero-sec,
+    .hero-intro-stage > .hero-sec .swiper {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
+
+
+/* Remove the blank strip between the company building image and the white global-map section. */
+@media (min-width: 769px) {
+    .hero-intro-stage > .company-intro {
+        height: 2250px !important;
+        min-height: 2250px !important;
+    }
+}
+
+
+/* Final scroll interaction: pin the hero while the company section rises over it.
+   Keep the existing Swiper behavior untouched; the overlap is driven by normal
+   document scrolling and stacking order. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    z-index: 0 !important;
 }
 .hero-intro-stage > .hero-sec .swiper {
     height: 100dvh !important;
@@ -37,8 +1501,8 @@
     z-index: 2 !important;
     overflow: hidden !important;
     transform: none !important;
-    translate: 0 var(--company-rise, 0px) !important;
-    will-change: translate;
+    translate: none !important;
+    will-change: auto !important;
     background-color: #74bcfa !important;
 }
 .hero-intro-stage > .company-intro .company-intro-background {
@@ -69,6 +1533,70 @@
     .hero-intro-stage > .company-intro {
         height: 1500px !important;
         min-height: 1500px !important;
-        translate: 0 var(--company-rise, 0px) !important;
+    }
+}
+
+
+/* Final overlay transition: ScrollTrigger pins the hero for one viewport.
+   The next section remains in normal flow and scrolls up over the pinned hero. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    transform: none !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+}
+.hero-intro-stage > .hero-sec .swiper {
+    height: 100dvh !important;
+}
+.hero-intro-stage > .company-intro {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 2250px !important;
+    min-height: 2250px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    translate: none !important;
+    will-change: auto !important;
+    background-color: #74bcfa !important;
+}
+.hero-intro-stage > .company-intro .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 1 !important;
+    margin: 0 !important;
+    background: #fff !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage > .hero-sec,
+    .hero-intro-stage > .hero-sec .swiper {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
     }
 }
