@@ -1488,9 +1488,18 @@
 
                 event.preventDefault();
 
-                const multiplier = (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1) * 0.85;
+                const baseMultiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+                const currentPosition = wheelFrame === null ? window.scrollY : wheelTarget;
+                const companyStage = document.querySelector('.hero-intro-stage');
+                const stageTop = companyStage ? companyStage.getBoundingClientRect().top + window.scrollY : -1;
+                const insideCompanyStage = companyStage &&
+                    currentPosition >= stageTop &&
+                    currentPosition < stageTop + companyStage.offsetHeight;
+                // Keep the wheel noticeably gentler while the blue company-intro section is moving over the hero.
+                const sectionSpeed = insideCompanyStage ? 0.60 : 0.85;
+                const multiplier = baseMultiplier * sectionSpeed;
                 const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                wheelTarget = Math.max(0, Math.min(maxScroll, (wheelFrame === null ? window.scrollY : wheelTarget) + event.deltaY * multiplier));
+                wheelTarget = Math.max(0, Math.min(maxScroll, currentPosition + event.deltaY * multiplier));
 
                 if (wheelFrame === null) {
                     wheelFrame = window.requestAnimationFrame(animateWheelScroll);
