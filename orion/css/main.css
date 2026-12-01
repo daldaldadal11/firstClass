@@ -1683,3 +1683,17 @@ a {
         min-height: 1500px !important;
     }
 }
+
+
+/* Align the global map directly after the company building image section.
+   The extra viewport-height spacer was creating a blank white gap before the map. */
+.hero-intro-stage {
+    height: 2250px !important;
+    min-height: 2250px !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
