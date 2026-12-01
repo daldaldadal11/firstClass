@@ -1759,28 +1759,40 @@ a {
 
 
 
-/* Two-step upward overlay:
-   1) The blue company intro rises over the pinned hero.
-   2) The white global section then rises over the sticky blue section.
-   Keep both sections in the same stage so the blue layer stays pinned
-   until the white section has covered it. */
+/* Two-stage pinned overlay:
+   The blue company-intro is one viewport tall and sticks at the top.
+   The following white global section scrolls upward above it. */
 .hero-intro-stage {
+    position: relative !important;
     padding-top: 100vh !important;
     overflow: visible !important;
+    isolation: auto !important;
 }
 .hero-intro-stage > .company-intro {
+    position: -webkit-sticky !important;
     position: sticky !important;
     top: 0 !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
     z-index: 2 !important;
+    margin: 0 !important;
+}
+.hero-intro-stage > .company-intro .company-intro-panel,
+.hero-intro-stage > .company-intro .company-intro-background {
+    height: 100% !important;
 }
 .hero-intro-stage > .global-sec {
     position: relative !important;
     z-index: 5 !important;
-    margin-top: 0 !important;
+    margin: 0 !important;
     background: #fff !important;
 }
 @media (max-width: 768px) {
     .hero-intro-stage {
         padding-top: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
     }
 }
