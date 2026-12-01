@@ -1710,12 +1710,19 @@ a {
 }
 
 
-/* Use solid black markers for all five countries on the global map. */
+/* Match the Figma country markers: thin black outline, white center, black core. */
 .global-sec .global-dot--india,
 .global-sec .global-dot--russia,
 .global-sec .global-dot--china,
 .global-sec .global-dot--korea,
 .global-sec .global-dot--vietnam {
-    background: #000 !important;
-    border-color: #000 !important;
+    background: #fff !important;
+    border: 1px solid #111 !important;
+}
+.global-sec .global-dot--india::after,
+.global-sec .global-dot--russia::after,
+.global-sec .global-dot--china::after,
+.global-sec .global-dot--korea::after,
+.global-sec .global-dot--vietnam::after {
+    background: #111 !important;
 }
