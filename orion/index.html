@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/default.css">
     <link rel="stylesheet" href="../npm/swiper/swiper-bundle.min.css">
     <link rel="stylesheet" href="../font/css/pretendardvariable.css">
-    <link rel="stylesheet" href="css/main.css?v=korea-map-ripple-even-20261201">
+    <link rel="stylesheet" href="css/main.css?v=company-intro-cover-scroll-20261201">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="../npm/swiper/swiper-bundle.min.js"></script>
@@ -1430,6 +1430,27 @@
                 prevEl: '.visual-prev',
             },
         });
+
+        
+        // Drive the blue company panel upward over the pinned hero using page scroll.
+        (function () {
+            const stage = document.querySelector('.hero-intro-stage');
+            const panel = stage && stage.querySelector(':scope > .company-intro');
+            if (!stage || !panel) return;
+            let frame = null;
+            function updateCompanyIntroPosition() {
+                frame = null;
+                const stageTop = stage.getBoundingClientRect().top;
+                const progress = Math.max(0, Math.min(1, -stageTop / window.innerHeight));
+                panel.style.setProperty('--company-intro-y', ((1 - progress) * window.innerHeight) + 'px');
+            }
+            function requestUpdate() {
+                if (frame === null) frame = window.requestAnimationFrame(updateCompanyIntroPosition);
+            }
+            window.addEventListener('scroll', requestUpdate, { passive: true });
+            window.addEventListener('resize', requestUpdate);
+            updateCompanyIntroPosition();
+        })();
 
         // Add a gentle inertial finish to mouse-wheel scrolling.
         // Native touch scrolling and keyboard/scrollbar navigation remain unchanged.
