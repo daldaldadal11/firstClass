@@ -1488,7 +1488,7 @@
 
                 event.preventDefault();
 
-                const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+                const multiplier = (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1) * 0.85;
                 const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
                 wheelTarget = Math.max(0, Math.min(maxScroll, (wheelFrame === null ? window.scrollY : wheelTarget) + event.deltaY * multiplier));
 
