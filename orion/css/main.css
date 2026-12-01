@@ -1594,3 +1594,29 @@ a {
         opacity: 0 !important;
     }
 }
+
+
+/* Match the reference Global Networks ripple: compact, evenly expanding rings. */
+.global-sec .global-dot--korea .global-ripple {
+    width: 720px !important;
+    height: 720px !important;
+    border-width: 1.5px !important;
+    border-color: rgba(230, 0, 32, .62) !important;
+    animation: koreaMapRippleEven 3.3s linear infinite !important;
+}
+.global-sec .global-dot--korea .global-ripple--two {
+    animation-delay: 1.1s !important;
+}
+.global-sec .global-dot--korea .global-ripple--three {
+    animation-delay: 2.2s !important;
+}
+@keyframes koreaMapRippleEven {
+    0% {
+        opacity: .72;
+        transform: translate(-50%, -50%) scale(.015);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
