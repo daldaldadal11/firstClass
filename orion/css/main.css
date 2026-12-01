@@ -1491,3 +1491,41 @@ a {
 .hero-intro-stage > .company-intro .company-intro-panel {
     z-index: 1 !important;
 }
+
+
+/* Repeating signal waves radiate from the South Korea map marker. */
+.global-dot--korea {
+    z-index: 3 !important;
+    overflow: visible !important;
+}
+.global-dot--korea .global-ripple {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: block;
+    width: 25px;
+    height: 25px;
+    border: 2px solid rgba(230, 0, 32, .72);
+    border-radius: 50%;
+    box-sizing: border-box;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.35);
+    transform-origin: center;
+    animation: koreaMapRipple 3.3s ease-out infinite;
+}
+.global-dot--korea .global-ripple--two { animation-delay: 1.1s; }
+.global-dot--korea .global-ripple--three { animation-delay: 2.2s; }
+@keyframes koreaMapRipple {
+    0% {
+        opacity: .85;
+        transform: translate(-50%, -50%) scale(.35);
+    }
+    75% { opacity: .22; }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(6.5);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .global-dot--korea .global-ripple { animation: none; opacity: 0; }
+}
