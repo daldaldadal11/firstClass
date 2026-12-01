@@ -1708,3 +1708,14 @@ a {
     width: 35.1% !important;
     text-align: center !important;
 }
+
+
+/* Use solid black markers for all five countries on the global map. */
+.global-sec .global-dot--india,
+.global-sec .global-dot--russia,
+.global-sec .global-dot--china,
+.global-sec .global-dot--korea,
+.global-sec .global-dot--vietnam {
+    background: #000 !important;
+    border-color: #000 !important;
+}
