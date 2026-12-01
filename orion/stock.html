@@ -6,29 +6,31 @@
   <title>주가정보 | 오리온</title>
   <link rel="stylesheet" href="../css/default.css">
   <link rel="stylesheet" href="../font/css/pretendardvariable.css">
+  <link rel="stylesheet" href="css/subpage.css">
   <link rel="stylesheet" href="css/stock.css">
 </head>
 <body>
-  <header class="site-header stock-header" id="page-top">
-    <div class="header-inner">
-      <a class="header-logo" href="index.html" aria-label="오리온 메인으로">
-        <img src="img/orion_logo.png" alt="ORION">
-      </a>
-      <nav class="header-nav" aria-label="주요 메뉴">
-        <a href="#stock-content">회사소개</a>
-        <a href="#stock-content">사업 분야</a>
-        <a href="#stock-content">윤리경영</a>
-        <a href="#stock-content" class="is-current" aria-current="page">투자정보</a>
-        <a href="#stock-content">뉴스룸</a>
-        <a href="#stock-content">고객센터</a>
+  <header class="sub-site-header" id="page-top">
+    <div class="sub-header-inner">
+      <a class="sub-logo" href="index.html" aria-label="오리온 메인"><img src="img/orion_logo.png" alt="ORION"></a>
+      <nav class="sub-main-nav" aria-label="주요 메뉴">
+        <a href="company.html">회사소개</a>
+        <a href="business.html">사업 분야</a>
+        <a href="ethics.html">윤리경영</a>
+        <a href="stock.html" class="is-current" aria-current="page">투자정보</a>
+        <a href="newsroom.html">뉴스룸</a>
+        <a href="customer.html">고객센터</a>
       </nav>
-      <div class="header-tools">
-        <span class="header-language">KOR</span>
-        <button class="header-menu" type="button" aria-label="메뉴" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-      </div>
+      <div class="sub-header-tools"><span>KOR</span><button class="sub-menu-toggle" type="button" aria-label="전체 메뉴 열기" aria-expanded="false"><i></i><i></i></button></div>
     </div>
+    <div class="sub-menu-overlay" aria-hidden="true"><div class="sub-menu-inner">
+      <div class="sub-menu-column"><a href="company.html#overview">기업 개요</a><a href="company.html#history">연혁</a><a href="company.html#principles">경영방침</a><a href="company.html#ci">CI</a></div>
+      <div class="sub-menu-column"><a href="business.html#snack">제과</a><a href="business.html#dryou">닥터유</a><a href="business.html#market">마켓오네이처</a><a href="business.html#bio">바이오</a></div>
+      <div class="sub-menu-column"><a href="ethics.html#system">윤리경영 체계</a><a href="ethics.html#esg">ESG 활동</a><a href="ethics.html#reports">관련 보고서</a></div>
+      <div class="sub-menu-column"><a href="stock.html#stock-content">주가 정보</a><a href="stock.html#stock-content">재무정보</a><a href="stock.html#stock-content">공시자료</a><a href="stock.html#stock-content">주주 관련 정보</a></div>
+      <div class="sub-menu-column"><a href="newsroom.html#press">보도자료</a><a href="newsroom.html#company-news">기업 소식</a><a href="newsroom.html#brand-news">브랜드 소식</a></div>
+      <div class="sub-menu-column"><a href="customer.html#contact">고객 문의</a><a href="customer.html#faq">자주 묻는 질문</a><a href="customer.html#voice">고객의 소리</a></div>
+    </div></div>
   </header>
 
   <main id="stock-content">
@@ -131,6 +133,7 @@
       <div class="footer-bottom"><div class="footer-info"><p>(주)오리온 서울특별시 강남구 남부순환로 2745</p><p>사업자등록번호 709-81-00727 · 대표이사 이승준</p><p>전화번호 02.710.6000 · 고객센터 080.023.5700(수신자 부담)</p><small>COPYRIGHT ORION CORP. ALL RIGHT RESERVED.</small></div><a class="back-top" href="#page-top">TOP <span aria-hidden="true">↑</span></a></div>
     </div>
   </footer>
+  <script src="js/subpage.js"></script>
   <script src="js/stock.js"></script>
 </body>
 </html>
