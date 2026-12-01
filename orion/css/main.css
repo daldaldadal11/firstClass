@@ -1699,58 +1699,12 @@ a {
 }
 
 
-/* Match country markers, labels and headline placement to Figma frame 100:229. */
-.global-sec .global-rings {
-    left: 20.83% !important;
-    top: 28.4% !important;
-    width: min(38.55vw, 740px) !important;
-}
-.global-sec .global-dot--india {
-    left: 5% !important;
-    top: 25.5% !important;
-}
-.global-sec .global-dot--russia {
-    left: 20.31% !important;
-    top: 17.76% !important;
-}
-.global-sec .global-dot--china {
-    left: 14.11% !important;
-    top: 28.4% !important;
-}
-.global-sec .global-dot--korea {
-    left: 20.47% !important;
-    top: 28% !important;
-}
-.global-sec .global-dot--vietnam {
-    left: 14.58% !important;
-    top: 35.67% !important;
-}
-.global-sec .global-country {
-    transform: translate(-100%, -50%) !important;
-    text-align: right !important;
-}
-.global-sec .global-country--india {
-    left: 4.8% !important;
-    top: 25.9% !important;
-}
-.global-sec .global-country--russia {
-    left: 19.9% !important;
-    top: 18.16% !important;
-}
-.global-sec .global-country--china {
-    left: 13.9% !important;
-    top: 28.81% !important;
-}
-.global-sec .global-country--korea {
-    left: 19.8% !important;
-    top: 28.4% !important;
-}
-.global-sec .global-country--vietnam {
-    left: 13.9% !important;
-    top: 36.1% !important;
-}
+
+/* Match the Global section to Figma frame 100:229 at its original 1920px canvas scale.
+   The map markers and rings use the original pixel positions; only the copy sits to the right. */
 .global-sec .global-copy {
-    top: 22.2% !important;
-    left: 30.5% !important;
-    width: 25.2% !important;
+    top: 551px !important;
+    left: 45.7% !important;
+    width: 35.1% !important;
+    text-align: center !important;
 }
