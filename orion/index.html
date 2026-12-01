@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/default.css">
     <link rel="stylesheet" href="../npm/swiper/swiper-bundle.min.css">
     <link rel="stylesheet" href="../font/css/pretendardvariable.css">
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/main.css?v=overlay-fix-20261201">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="../npm/swiper/swiper-bundle.min.js"></script>
@@ -1431,8 +1431,25 @@
             },
         });
 
-        // The hero is pinned with CSS position: sticky. The company section
-        // remains in normal flow and scrolls upward over it.
+        // Keep the hero fixed while the company introduction travels upward
+        // over it. The stage reserves the hero's original viewport space in CSS.
+        const introStage = document.querySelector('.hero-intro-stage');
+        const heroSection = introStage && introStage.querySelector('.hero-sec');
+
+        if (introStage && heroSection) {
+            let pinStart = 0;
+
+            function updateHeroPin() {
+                pinStart = introStage.getBoundingClientRect().top + window.scrollY;
+                const pinEnd = pinStart + window.innerHeight;
+                const shouldPin = window.scrollY >= pinStart && window.scrollY < pinEnd;
+                heroSection.classList.toggle('is-scroll-pinned', shouldPin);
+            }
+
+            window.addEventListener('scroll', updateHeroPin, { passive: true });
+            window.addEventListener('resize', updateHeroPin);
+            updateHeroPin();
+        }
             </script>
 </body>
 </html>
