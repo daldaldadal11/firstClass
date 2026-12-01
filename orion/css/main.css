@@ -1464,3 +1464,74 @@ a {
         min-height: 2250px !important;
     }
 }
+
+
+/* Final scroll interaction: pin the hero while the company section rises over it.
+   Keep the existing Swiper behavior untouched; the overlap is driven by normal
+   document scrolling and stacking order. */
+.hero-intro-stage {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+}
+.hero-intro-stage > .hero-sec {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    z-index: 0 !important;
+}
+.hero-intro-stage > .hero-sec .swiper {
+    height: 100dvh !important;
+}
+.hero-intro-stage > .company-intro {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 2250px !important;
+    min-height: 2250px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    translate: none !important;
+    will-change: auto !important;
+    background-color: #74bcfa !important;
+}
+.hero-intro-stage > .company-intro .company-intro-background {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+.hero-intro-stage > .company-intro .company-intro-panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+}
+.global-sec {
+    position: relative !important;
+    z-index: 1 !important;
+    margin: 0 !important;
+    background: #fff !important;
+}
+@media (max-width: 768px) {
+    .hero-intro-stage > .hero-sec,
+    .hero-intro-stage > .hero-sec .swiper {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+    .hero-intro-stage > .company-intro {
+        height: 1500px !important;
+        min-height: 1500px !important;
+    }
+}
