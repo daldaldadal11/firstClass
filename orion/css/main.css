@@ -1759,9 +1759,8 @@ a {
 
 
 
-/* Two-stage pinned overlay with a deliberate hold:
-   The blue company section sticks for one extra viewport before the
-   white global section begins to rise over it. */
+/* Hold the completed blue company view before the white section enters.
+   The spacer is a real flow element, so the white section cannot rise early. */
 .hero-intro-stage {
     position: relative !important;
     padding-top: 100vh !important;
@@ -1774,12 +1773,22 @@ a {
     top: 0 !important;
     height: 100vh !important;
     min-height: 100vh !important;
-    margin: 0 0 100vh !important;
+    margin: 0 !important;
     z-index: 2 !important;
 }
 .hero-intro-stage > .company-intro .company-intro-panel,
 .hero-intro-stage > .company-intro .company-intro-background {
     height: 100% !important;
+}
+.hero-intro-stage > .company-intro-hold {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
 }
 .hero-intro-stage > .global-sec {
     position: relative !important;
@@ -1791,9 +1800,9 @@ a {
     .hero-intro-stage {
         padding-top: 100dvh !important;
     }
-    .hero-intro-stage > .company-intro {
+    .hero-intro-stage > .company-intro,
+    .hero-intro-stage > .company-intro-hold {
         height: 100dvh !important;
         min-height: 100dvh !important;
-        margin-bottom: 100dvh !important;
     }
 }
