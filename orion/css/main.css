@@ -1598,7 +1598,7 @@ a {
 
 /* Match the reference Global Networks ripple: compact, evenly expanding rings. */
 .global-sec .global-dot--korea .global-ripple {
-    width: 720px !important;
+    width: 900px !important;
     height: 720px !important;
     border-width: 1.5px !important;
     border-color: rgba(230, 0, 32, .62) !important;
