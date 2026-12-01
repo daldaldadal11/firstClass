@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/default.css">
     <link rel="stylesheet" href="../npm/swiper/swiper-bundle.min.css">
     <link rel="stylesheet" href="../font/css/pretendardvariable.css">
-    <link rel="stylesheet" href="css/main.css?v=explicit-blue-hold-20261201">
+    <link rel="stylesheet" href="css/main.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="../npm/swiper/swiper-bundle.min.js"></script>
@@ -1026,8 +1026,7 @@
                     </div>
                 </div>
             </section>
-            <div class="company-intro-hold" aria-hidden="true"></div>
-            <section class="global-sec" aria-label="글로벌 진출 전략">
+            </div><section class="global-sec" aria-label="글로벌 진출 전략">
                 <img class="global-map-bg" src="img/main_global_bg.png" alt="" aria-hidden="true">
                 <div class="global-rings" aria-hidden="true">
                     <span class="global-ring global-ring--outer"></span>
@@ -1052,7 +1051,6 @@
                     <h2>해외현지화 전략 통한 글로벌 진출!</h2>
                 </div>
             </section>
-            </div>
 <section class="ethics-sec" aria-labelledby="ethics-heading">
                 <div class="ethics-inner">
                     <h2 class="ethics-heading" id="ethics-heading">윤리경영</h2>
@@ -1431,73 +1429,7 @@
                 nextEl: '.visual-next',
                 prevEl: '.visual-prev',
             },
-        });
-
-        // Keep the hero fixed while the company introduction travels upward
-        // over it. The stage reserves the hero's original viewport space in CSS.
-        const introStage = document.querySelector('.hero-intro-stage');
-        const heroSection = introStage && introStage.querySelector('.hero-sec');
-
-        if (introStage && heroSection) {
-            let pinStart = 0;
-
-            function updateHeroPin() {
-                pinStart = introStage.getBoundingClientRect().top + window.scrollY;
-                const pinEnd = pinStart + window.innerHeight;
-                const shouldPin = window.scrollY >= pinStart && window.scrollY < pinEnd;
-                heroSection.classList.toggle('is-scroll-pinned', shouldPin);
-            }
-
-            window.addEventListener('scroll', updateHeroPin, { passive: true });
-            window.addEventListener('resize', updateHeroPin);
-            updateHeroPin();
-        }
-
-        // Add a gentle inertial finish to mouse-wheel scrolling.
-        // Native touch scrolling and keyboard/scrollbar navigation remain unchanged.
-        if (window.matchMedia('(pointer: fine)').matches) {
-            let wheelTarget = window.scrollY;
-            let wheelFrame = null;
-
-            function animateWheelScroll() {
-                const current = window.scrollY;
-                const distance = wheelTarget - current;
-
-                if (Math.abs(distance) < 0.6) {
-                    window.scrollTo(0, wheelTarget);
-                    wheelFrame = null;
-                    return;
-                }
-
-                window.scrollTo(0, current + distance * 0.12);
-                wheelFrame = window.requestAnimationFrame(animateWheelScroll);
-            }
-
-            window.addEventListener('wheel', function (event) {
-                if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-
-                const target = event.target;
-                if (target instanceof Element &&
-                    target.closest('input, textarea, select, [contenteditable="true"], .modal, .menu-overlay')) {
-                    return;
-                }
-
-                const scrollable = target instanceof Element
-                    ? target.closest('[data-native-scroll], .native-scroll')
-                    : null;
-                if (scrollable) return;
-
-                event.preventDefault();
-
-                const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                wheelTarget = Math.max(0, Math.min(maxScroll, (wheelFrame === null ? window.scrollY : wheelTarget) + event.deltaY * multiplier));
-
-                if (wheelFrame === null) {
-                    wheelFrame = window.requestAnimationFrame(animateWheelScroll);
-                }
-            }, { passive: false });
-        }
+        });// Blue company section follows the sticky hero in normal document flow.
             </script>
 </body>
 </html>
