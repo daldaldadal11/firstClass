@@ -1726,3 +1726,13 @@ a {
 .global-sec .global-dot--vietnam::after {
     background: #111 !important;
 }
+
+/* Small detail links from the homepage sections to their corresponding subpages. */
+.main-section-more{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding:0 0 8px;border-bottom:1px solid currentColor;color:inherit;font-size:14px;font-weight:600;text-decoration:none;position:relative;z-index:8;transition:color .2s ease}
+.main-section-more span{font-size:17px;line-height:1}
+.main-section-more:hover{color:#e60020}
+.company-intro-more{margin-top:24px;color:#fff}
+.global-sec .global-copy .main-section-more{color:#222}
+.global-sec .global-copy .main-section-more:hover{color:#e60020}
+.hero-sec .slide-copy .main-section-more{display:inline-flex;margin-top:26px;color:inherit}
+@media(max-width:768px){.main-section-more{font-size:12px;margin-top:16px}.hero-sec .slide-copy .main-section-more{margin-top:16px}}
